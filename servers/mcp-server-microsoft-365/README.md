@@ -8,6 +8,10 @@ For local runs outside Hub, `MCP_ENDPOINT_PATH=/mail/mcp npm start` selects the 
 
 **Use manual registration, not the template deploy form.** The root template form omits the endpoint path and defaults to `/mcp`, which intentionally fails startup. Register each app under the platform organization using this same build folder. Use the app's `entries/<app>/mcp-config.json`, icon and guide, not the Mail default. Fill in the **endpoint path** field only (for example `/mail/mcp`). Do not add `MCP_ENDPOINT_PATH` or `PORT` as environment variables: Hub reserves and supplies them. Use Streamable HTTP, port 3000, `/health`, gateway-only ingress, one deployment per path, at most two builds at once. Use the managed work-account OAuth registration with PKCE, callback `<BASE_URL>/api/v1/oauth/callback`, `openid profile offline_access` and the entry's one Graph permission. Connect and test one account per user and app. Check the listed tools and reject calls to every other app. No shared token storage. Excel and writes are not enabled.
 
+## Microsoft product icons
+
+The official SVGs come from Fluent UI product icons (`res-1.cdn.office.net`, build `20251119.001`) under the [Microsoft Fabric Assets License](https://aka.ms/fluentui-assets-license). Do not alter, resize or reformat the files. Display the full product name beside each icon: Microsoft Outlook (Mail, Calendar and the root entry), Microsoft Teams, Microsoft SharePoint or Microsoft OneDrive. Microsoft Planner uses a neutral icon. The icons do not imply Microsoft endorsement.
+
 ## Outlook Mail tools
 
 - `list_mail_folders` takes no arguments. [Top-level folders](https://learn.microsoft.com/graph/api/user-list-mailfolders?view=graph-rest-1.0), with total and unread counts.
