@@ -6,7 +6,8 @@
   "scripts": {
     "create-server": "cd cli && npm run dev",
     "setup": "cd cli && npm install",
-    "build:cli": "cd cli && npm run build"
+    "build:cli": "cd cli && npm run build",
+    "validate:scopes": "node scripts/validate-tool-scopes.mjs"
   },
   "repository": {
     "type": "git",

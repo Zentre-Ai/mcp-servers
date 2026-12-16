@@ -15,24 +15,24 @@
       "authorizationUrl": "https://accounts.google.com/o/oauth2/v2/auth",
       "tokenUrl": "https://oauth2.googleapis.com/token",
       "userinfoUrl": "https://www.googleapis.com/oauth2/v3/userinfo",
-      "scopes": ["https://www.googleapis.com/auth/calendar", "https://www.googleapis.com/auth/calendar.events"],
+      "scopes": ["https://www.googleapis.com/auth/calendar", "https://www.googleapis.com/auth/calendar.events", "https://www.googleapis.com/auth/calendar.calendarlist.readonly", "https://www.googleapis.com/auth/calendar.calendars.readonly", "https://www.googleapis.com/auth/calendar.calendars", "https://www.googleapis.com/auth/calendar.events.readonly", "https://www.googleapis.com/auth/calendar.acls.readonly", "https://www.googleapis.com/auth/calendar.acls"],
       "pkce": true
     }
   },
   "tools": [
-    { "name": "calendar_list_calendars", "description": "List all calendars" },
-    { "name": "calendar_get_calendar", "description": "Get a specific calendar" },
-    { "name": "calendar_create_calendar", "description": "Create a new calendar" },
-    { "name": "calendar_update_calendar", "description": "Update a calendar" },
-    { "name": "calendar_delete_calendar", "description": "Delete a calendar" },
-    { "name": "calendar_list_events", "description": "List events in a calendar" },
-    { "name": "calendar_get_event", "description": "Get a specific event" },
-    { "name": "calendar_create_event", "description": "Create a new event" },
-    { "name": "calendar_update_event", "description": "Update an event" },
-    { "name": "calendar_delete_event", "description": "Delete an event" },
-    { "name": "calendar_quick_add", "description": "Quick add event from text" },
-    { "name": "calendar_list_acl", "description": "List calendar access control" },
-    { "name": "calendar_add_acl", "description": "Add calendar access rule" },
-    { "name": "calendar_remove_acl", "description": "Remove calendar access rule" }
+    { "name": "calendar_list_calendars", "description": "List all calendars", "scopes": ["https://www.googleapis.com/auth/calendar.calendarlist.readonly"] },
+    { "name": "calendar_get_calendar", "description": "Get a specific calendar", "scopes": ["https://www.googleapis.com/auth/calendar.calendars.readonly"] },
+    { "name": "calendar_create_calendar", "description": "Create a new calendar", "scopes": ["https://www.googleapis.com/auth/calendar.calendars"] },
+    { "name": "calendar_update_calendar", "description": "Update a calendar", "scopes": ["https://www.googleapis.com/auth/calendar.calendars"] },
+    { "name": "calendar_delete_calendar", "description": "Delete a calendar", "scopes": ["https://www.googleapis.com/auth/calendar.calendars"] },
+    { "name": "calendar_list_events", "description": "List events in a calendar", "scopes": ["https://www.googleapis.com/auth/calendar.events.readonly"] },
+    { "name": "calendar_get_event", "description": "Get a specific event", "scopes": ["https://www.googleapis.com/auth/calendar.events.readonly"] },
+    { "name": "calendar_create_event", "description": "Create a new event", "scopes": ["https://www.googleapis.com/auth/calendar.events"] },
+    { "name": "calendar_update_event", "description": "Update an event", "scopes": ["https://www.googleapis.com/auth/calendar.events"] },
+    { "name": "calendar_delete_event", "description": "Delete an event", "scopes": ["https://www.googleapis.com/auth/calendar.events"] },
+    { "name": "calendar_quick_add", "description": "Quick add event from text", "scopes": ["https://www.googleapis.com/auth/calendar.events"] },
+    { "name": "calendar_list_acl", "description": "List calendar access control", "scopes": ["https://www.googleapis.com/auth/calendar.acls.readonly"] },
+    { "name": "calendar_add_acl", "description": "Add calendar access rule", "scopes": ["https://www.googleapis.com/auth/calendar.acls"] },
+    { "name": "calendar_remove_acl", "description": "Remove calendar access rule", "scopes": ["https://www.googleapis.com/auth/calendar.acls"] }
   ]
 }

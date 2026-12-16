@@ -87,7 +87,7 @@ Every MCP server must include a `mcp-config.json` file with standardized metadat
   "port": 3000,
   "auth": { ... },
   "tools": [
-    { "name": "tool_name", "description": "Tool description" }
+    { "name": "tool_name", "description": "Tool description", "scopes": ["read"] }
   ]
 }
 ```
@@ -184,6 +184,24 @@ For servers supporting multiple auth methods (e.g., API key OR basic auth):
 2. **Never use `methods` array** - use the flat structure shown above
 3. **Include `oauth2` object** with URLs and scopes for OAuth2 servers
 4. **List all tools** with name and description
+5. **Declare per-tool scopes on OAuth2 servers**: every entry of `tools` must have a `"scopes"` array with the provider OAuth scopes that tool's API calls need, so the platform can request only the scopes for the tools a user enables. See [Tool Scopes](#tool-scopes).
+
+### Tool Scopes
+
+For servers with `auth.type: "oauth2"`, each tool declares the scopes it needs:
+
+```json
+"tools": [
+  { "name": "list_issues", "description": "List issues", "scopes": ["read:jira-work"] },
+  { "name": "whoami", "description": "Current user", "scopes": [] }
+]
+```
+
+- Derive scopes from the provider endpoints the tool's code actually calls, using the provider's official docs. Use the narrowest scope that covers the endpoint.
+- `"scopes": []` means the tool needs nothing beyond baseline identity scopes (e.g. `openid`, `profile`).
+- Every scope on a tool **must** be a member of the server's `auth.oauth2.scopes`; add a missing scope there when a tool needs it.
+- Non-OAuth2 servers (`api_key`, `token`, `basic`) omit `scopes`.
+- Validate with `npm run validate:scopes` (runs `scripts/validate-tool-scopes.mjs`); it fails if an OAuth2 tool has no `scopes` or uses a scope outside the server's list.
 
 ---
 
@@ -464,7 +482,7 @@ npm run create-server
 1. Create `src/tools/{name}.tool.ts` following the tool pattern above
 2. Import in `src/server.ts` to register it
 3. Add tests in `tests/tools/{name}.test.ts`
-4. Update `mcp-config.json` tools array with new tool entry
+4. Update `mcp-config.json` tools array with new tool entry (OAuth2 servers: include its `scopes`)
 5. Update README.md with tool documentation
 
 ### Adding External API Integration
