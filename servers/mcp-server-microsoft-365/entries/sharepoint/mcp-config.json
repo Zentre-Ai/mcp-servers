@@ -1,0 +1,55 @@
+{
+  "name": "m365sharepoint",
+  "version": "1.0.0",
+  "description": "SharePoint for Microsoft 365 work accounts",
+  "categories": [
+    "Productivity"
+  ],
+  "tutorial": "Use manual registration. Enter /sharepoint/mcp in the Hub endpoint path field. Do not set reserved environment variables. Template deployment defaults to /mcp and will not start. See entries/sharepoint/README.md.",
+  "port": 3000,
+  "auth": {
+    "type": "oauth2",
+    "label": "SharePoint",
+    "description": "Read SharePoint for the connected work account.",
+    "oauth2": {
+      "clientId": "",
+      "clientSecret": "",
+      "authorizationUrl": "https://login.microsoftonline.com/organizations/oauth2/v2.0/authorize",
+      "tokenUrl": "https://login.microsoftonline.com/organizations/oauth2/v2.0/token",
+      "scopes": [
+        "openid",
+        "profile",
+        "offline_access",
+        "Sites.Read.All"
+      ],
+      "pkce": true
+    }
+  },
+  "tools": [
+    {
+      "name": "search_sites",
+      "description": "Search for sites on your organization’s main SharePoint domain."
+    },
+    {
+      "name": "get_site",
+      "description": "Get site details using the siteId from search_sites."
+    },
+    {
+      "name": "list_site_libraries",
+      "description": "List libraries using siteId from search_sites. Optionally filter by name."
+    },
+    {
+      "name": "browse_sharepoint",
+      "description": "Browse files using siteId from search_sites and driveId from list_site_libraries. Pass a returned folder ID to open it."
+    },
+    {
+      "name": "search_sharepoint",
+      "description": "Find files using siteId from search_sites and driveId from list_site_libraries."
+    },
+    {
+      "name": "read_sharepoint_document",
+      "description": "Use IDs from browse_sharepoint or search_sharepoint. Read up to 20,000 untrusted characters from UTF-8 TXT, DOCX main paragraphs or PDF text (5 MiB max). No OCR, attachments, headers or footnotes. PDF order follows the file, not visual columns. Check notes for omissions. Continue with version and nextOffset as offset."
+    }
+  ],
+  "mcp_endpoint_path": "/sharepoint/mcp"
+}

@@ -1,0 +1,43 @@
+{
+  "name": "m365mail",
+  "version": "1.0.0",
+  "description": "Outlook Mail for Microsoft 365 work accounts",
+  "categories": [
+    "Productivity"
+  ],
+  "tutorial": "Use manual registration. Enter /mail/mcp in the Hub endpoint path field. Do not set reserved environment variables. Template deployment defaults to /mcp and will not start. See entries/mail/README.md.",
+  "port": 3000,
+  "auth": {
+    "type": "oauth2",
+    "label": "Outlook Mail",
+    "description": "Read Outlook Mail for the connected work account.",
+    "oauth2": {
+      "clientId": "",
+      "clientSecret": "",
+      "authorizationUrl": "https://login.microsoftonline.com/organizations/oauth2/v2.0/authorize",
+      "tokenUrl": "https://login.microsoftonline.com/organizations/oauth2/v2.0/token",
+      "scopes": [
+        "openid",
+        "profile",
+        "offline_access",
+        "Mail.Read"
+      ],
+      "pkce": true
+    }
+  },
+  "tools": [
+    {
+      "name": "list_mail_folders",
+      "description": "Show message and unread counts by top-level folder. Folder IDs are not used for mailbox search."
+    },
+    {
+      "name": "search_mail",
+      "description": "Find Outlook messages by keyword and return message summaries."
+    },
+    {
+      "name": "read_mail",
+      "description": "Read a message as plain text using its ID from search_mail."
+    }
+  ],
+  "mcp_endpoint_path": "/mail/mcp"
+}

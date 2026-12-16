@@ -1,0 +1,43 @@
+{
+  "name": "m365planner",
+  "version": "1.0.0",
+  "description": "Planner for Microsoft 365 work accounts",
+  "categories": [
+    "Productivity"
+  ],
+  "tutorial": "Use manual registration. Enter /planner/mcp in the Hub endpoint path field. Do not set reserved environment variables. Template deployment defaults to /mcp and will not start. See entries/planner/README.md.",
+  "port": 3000,
+  "auth": {
+    "type": "oauth2",
+    "label": "Planner",
+    "description": "Read Planner for the connected work account.",
+    "oauth2": {
+      "clientId": "",
+      "clientSecret": "",
+      "authorizationUrl": "https://login.microsoftonline.com/organizations/oauth2/v2.0/authorize",
+      "tokenUrl": "https://login.microsoftonline.com/organizations/oauth2/v2.0/token",
+      "scopes": [
+        "openid",
+        "profile",
+        "offline_access",
+        "Tasks.Read"
+      ],
+      "pkce": true
+    }
+  },
+  "tools": [
+    {
+      "name": "list_assigned_tasks",
+      "description": "Find assigned tasks by plan, due date or incomplete status. Results may be partial. Use the returned task and plan IDs for details."
+    },
+    {
+      "name": "get_planner_task",
+      "description": "Read the title, progress and dates of a task using its ID from list_assigned_tasks."
+    },
+    {
+      "name": "get_planner_plan",
+      "description": "Read a plan using its planId from list_assigned_tasks."
+    }
+  ],
+  "mcp_endpoint_path": "/planner/mcp"
+}

@@ -1,0 +1,12 @@
+# Hub's builder needs a deny list because a leading * empties the context.
+node_modules
+build
+tests
+entries
+.git
+.env
+.env.*
+*.md
+coverage
+**/__pycache__
+**/*.py[cod]

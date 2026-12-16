@@ -1,0 +1,43 @@
+{
+  "name": "m365calendar",
+  "version": "1.0.0",
+  "description": "Calendar for Microsoft 365 work accounts",
+  "categories": [
+    "Productivity"
+  ],
+  "tutorial": "Use manual registration. Enter /calendar/mcp in the Hub endpoint path field. Do not set reserved environment variables. Template deployment defaults to /mcp and will not start. See entries/calendar/README.md.",
+  "port": 3000,
+  "auth": {
+    "type": "oauth2",
+    "label": "Calendar",
+    "description": "Read Calendar for the connected work account.",
+    "oauth2": {
+      "clientId": "",
+      "clientSecret": "",
+      "authorizationUrl": "https://login.microsoftonline.com/organizations/oauth2/v2.0/authorize",
+      "tokenUrl": "https://login.microsoftonline.com/organizations/oauth2/v2.0/token",
+      "scopes": [
+        "openid",
+        "profile",
+        "offline_access",
+        "Calendars.Read"
+      ],
+      "pkce": true
+    }
+  },
+  "tools": [
+    {
+      "name": "list_calendars",
+      "description": "List calendars for this work account."
+    },
+    {
+      "name": "get_calendar_event",
+      "description": "Read an event in UTC with its plain-text body using the ID from list_calendar_events."
+    },
+    {
+      "name": "list_calendar_events",
+      "description": "List events in UTC using a calendarId from list_calendars and two ISO timestamps with offsets."
+    }
+  ],
+  "mcp_endpoint_path": "/calendar/mcp"
+}

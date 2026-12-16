@@ -1,0 +1,45 @@
+{
+  "name": "mcp-server-microsoft-365",
+  "version": "1.0.0",
+  "description": "Read-only Microsoft 365 tools for Zentre",
+  "author": "Zentre AI",
+  "license": "MIT",
+  "type": "module",
+  "main": "build/index.js",
+  "scripts": {
+    "dev": "tsx src/index.ts",
+    "build": "tsc && node parser/build.mjs",
+    "start": "node build/index.js",
+    "test": "vitest run",
+    "lint": "eslint src tests",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.tests.json",
+    "format": "prettier --write src tests parser/build.mjs",
+    "pretest": "node parser/build.mjs",
+    "predev": "node parser/build.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "ipaddr.js": "^2.5.0",
+    "parse5": "^7.3.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@typescript-eslint/eslint-plugin": "^8.0.0",
+    "@typescript-eslint/parser": "^8.0.0",
+    "eslint": "^9.0.0",
+    "prettier": "^3.4.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0",
+    "vitest": "^2.1.0"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "microsoft-365"
+  ],
+  "private": true
+}
