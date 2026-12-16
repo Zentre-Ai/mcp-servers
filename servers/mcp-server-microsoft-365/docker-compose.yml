@@ -1,0 +1,6 @@
+services:
+  mcp-server:
+    build: .
+    ports: ["127.0.0.1:3000:3000"]
+    environment:
+      MCP_ENDPOINT_PATH: /mail/mcp

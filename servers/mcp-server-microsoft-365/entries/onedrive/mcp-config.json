@@ -1,0 +1,47 @@
+{
+  "name": "m365onedrive",
+  "version": "1.0.0",
+  "description": "OneDrive for Microsoft 365 work accounts",
+  "categories": [
+    "Productivity"
+  ],
+  "tutorial": "Use manual registration. Enter /onedrive/mcp in the Hub endpoint path field. Do not set reserved environment variables. Template deployment defaults to /mcp and will not start. See entries/onedrive/README.md.",
+  "port": 3000,
+  "auth": {
+    "type": "oauth2",
+    "label": "OneDrive",
+    "description": "Read OneDrive for the connected work account.",
+    "oauth2": {
+      "clientId": "",
+      "clientSecret": "",
+      "authorizationUrl": "https://login.microsoftonline.com/organizations/oauth2/v2.0/authorize",
+      "tokenUrl": "https://login.microsoftonline.com/organizations/oauth2/v2.0/token",
+      "scopes": [
+        "openid",
+        "profile",
+        "offline_access",
+        "Files.Read"
+      ],
+      "pkce": true
+    }
+  },
+  "tools": [
+    {
+      "name": "browse_onedrive",
+      "description": "List your OneDrive files. Use a returned folder ID to open a folder."
+    },
+    {
+      "name": "search_onedrive",
+      "description": "Search your own drive for matching items."
+    },
+    {
+      "name": "get_onedrive_item",
+      "description": "Get file or folder details by ID from browse_onedrive or search_onedrive."
+    },
+    {
+      "name": "read_onedrive_document",
+      "description": "Use an ID from browse_onedrive or search_onedrive. Read up to 20,000 untrusted characters from UTF-8 TXT, DOCX main paragraphs or PDF text (5 MiB max). No OCR, attachments, headers or footnotes. PDF order follows the file, not visual columns. Check notes for omissions. Continue with version and nextOffset as offset."
+    }
+  ],
+  "mcp_endpoint_path": "/onedrive/mcp"
+}
