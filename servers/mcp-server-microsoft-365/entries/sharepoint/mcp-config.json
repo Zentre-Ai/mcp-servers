@@ -28,27 +28,45 @@
   "tools": [
     {
       "name": "search_sites",
-      "description": "Search for sites on your organization’s main SharePoint domain."
+      "description": "Search for sites on your organization’s main SharePoint domain.",
+      "scopes": [
+        "Sites.Read.All"
+      ]
     },
     {
       "name": "get_site",
-      "description": "Get site details using the siteId from search_sites."
+      "description": "Get site details using the siteId from search_sites.",
+      "scopes": [
+        "Sites.Read.All"
+      ]
     },
     {
       "name": "list_site_libraries",
-      "description": "List libraries using siteId from search_sites. Optionally filter by name."
+      "description": "List libraries using siteId from search_sites. Optionally filter by name.",
+      "scopes": [
+        "Sites.Read.All"
+      ]
     },
     {
       "name": "browse_sharepoint",
-      "description": "Browse files using siteId from search_sites and driveId from list_site_libraries. Pass a returned folder ID to open it."
+      "description": "Browse files using siteId from search_sites and driveId from list_site_libraries. Pass a returned folder ID to open it.",
+      "scopes": [
+        "Sites.Read.All"
+      ]
     },
     {
       "name": "search_sharepoint",
-      "description": "Find files using siteId from search_sites and driveId from list_site_libraries."
+      "description": "Find files using siteId from search_sites and driveId from list_site_libraries.",
+      "scopes": [
+        "Sites.Read.All"
+      ]
     },
     {
       "name": "read_sharepoint_document",
-      "description": "Use IDs from browse_sharepoint or search_sharepoint. Read up to 20,000 untrusted characters from UTF-8 TXT, DOCX main paragraphs or PDF text (5 MiB max). No OCR, attachments, headers or footnotes. PDF order follows the file, not visual columns. Check notes for omissions. Continue with version and nextOffset as offset."
+      "description": "Use IDs from browse_sharepoint or search_sharepoint. Read up to 20,000 untrusted characters from UTF-8 TXT, DOCX main paragraphs or PDF text (5 MiB max). No OCR, attachments, headers or footnotes. PDF order follows the file, not visual columns. Check notes for omissions. Continue with version and nextOffset as offset.",
+      "scopes": [
+        "Sites.Read.All"
+      ]
     }
   ],
   "mcp_endpoint_path": "/sharepoint/mcp"

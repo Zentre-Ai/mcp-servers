@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /**
- * Validates per-tool OAuth scopes in every servers/<name>/mcp-config.json.
+ * Validates per-tool OAuth scopes in every servers/<name>/mcp-config.json and
+ * servers/<name>/entries/<app>/mcp-config.json.
  *
  * For each server whose auth.type is "oauth2":
  *   - every entry of `tools` must have a `scopes` array of strings
@@ -19,8 +20,21 @@ const serversDir = join(root, "servers");
 const errors = [];
 let checked = 0;
 
-for (const dir of readdirSync(serversDir).sort()) {
-  const file = join(serversDir, dir, "mcp-config.json");
+// Collect servers/<name>/mcp-config.json plus any per-app
+// servers/<name>/entries/<app>/mcp-config.json (multi-entry servers).
+const targets = [];
+for (const name of readdirSync(serversDir).sort()) {
+  const base = join(serversDir, name);
+  targets.push([name, join(base, "mcp-config.json")]);
+  const entriesDir = join(base, "entries");
+  if (existsSync(entriesDir)) {
+    for (const entry of readdirSync(entriesDir).sort()) {
+      targets.push([`${name}/entries/${entry}`, join(entriesDir, entry, "mcp-config.json")]);
+    }
+  }
+}
+
+for (const [dir, file] of targets) {
   if (!existsSync(file)) continue;
   let config;
   try {

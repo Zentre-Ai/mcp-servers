@@ -1,7 +1,7 @@
 {
   "name": "mcp-server-microsoft-365",
   "version": "1.0.0",
-  "description": "Read-only Microsoft 365 access for work accounts: Outlook Mail, Calendar, OneDrive, SharePoint, Planner and Teams chats",
+  "description": "Outlook Mail for Microsoft 365 work accounts",
   "categories": [
     "Productivity"
   ],
@@ -10,7 +10,7 @@
   "auth": {
     "type": "oauth2",
     "label": "Microsoft work account",
-    "description": "Read the signed-in user's Microsoft 365 data (mail, calendar, files, SharePoint sites, Planner tasks and Teams chats).",
+    "description": "Read the signed-in user's Outlook mailbox.",
     "oauth2": {
       "clientId": "",
       "clientSecret": "",
@@ -20,12 +20,7 @@
         "openid",
         "profile",
         "offline_access",
-        "Mail.Read",
-        "Calendars.Read",
-        "Files.Read",
-        "Tasks.Read",
-        "Sites.Read.All",
-        "Chat.Read"
+        "Mail.Read"
       ],
       "pkce": true
     }
@@ -50,132 +45,6 @@
       "description": "Read a message as plain text using its ID from search_mail.",
       "scopes": [
         "Mail.Read"
-      ]
-    },
-    {
-      "name": "list_calendars",
-      "description": "List calendars for this work account.",
-      "scopes": [
-        "Calendars.Read"
-      ]
-    },
-    {
-      "name": "get_calendar_event",
-      "description": "Read an event in UTC with its plain-text body using the ID from list_calendar_events.",
-      "scopes": [
-        "Calendars.Read"
-      ]
-    },
-    {
-      "name": "list_calendar_events",
-      "description": "List events in UTC using a calendarId from list_calendars and two ISO timestamps with offsets.",
-      "scopes": [
-        "Calendars.Read"
-      ]
-    },
-    {
-      "name": "browse_onedrive",
-      "description": "List your OneDrive files. Use a returned folder ID to open a folder.",
-      "scopes": [
-        "Files.Read"
-      ]
-    },
-    {
-      "name": "search_onedrive",
-      "description": "Search your own drive for matching items.",
-      "scopes": [
-        "Files.Read"
-      ]
-    },
-    {
-      "name": "get_onedrive_item",
-      "description": "Get file or folder details by ID from browse_onedrive or search_onedrive.",
-      "scopes": [
-        "Files.Read"
-      ]
-    },
-    {
-      "name": "read_onedrive_document",
-      "description": "Read up to 20,000 characters of text from a OneDrive TXT, DOCX or PDF file (5 MiB max) using an ID from browse_onedrive or search_onedrive.",
-      "scopes": [
-        "Files.Read"
-      ]
-    },
-    {
-      "name": "list_assigned_tasks",
-      "description": "Find assigned Planner tasks by plan, due date or incomplete status. Results may be partial.",
-      "scopes": [
-        "Tasks.Read"
-      ]
-    },
-    {
-      "name": "get_planner_task",
-      "description": "Read the title, progress and dates of a task using its ID from list_assigned_tasks.",
-      "scopes": [
-        "Tasks.Read"
-      ]
-    },
-    {
-      "name": "get_planner_plan",
-      "description": "Read a plan using its planId from list_assigned_tasks.",
-      "scopes": [
-        "Tasks.Read"
-      ]
-    },
-    {
-      "name": "search_sites",
-      "description": "Search for sites on your organization's main SharePoint domain.",
-      "scopes": [
-        "Sites.Read.All"
-      ]
-    },
-    {
-      "name": "get_site",
-      "description": "Get site details using the siteId from search_sites.",
-      "scopes": [
-        "Sites.Read.All"
-      ]
-    },
-    {
-      "name": "list_site_libraries",
-      "description": "List libraries using siteId from search_sites. Optionally filter by name.",
-      "scopes": [
-        "Sites.Read.All"
-      ]
-    },
-    {
-      "name": "browse_sharepoint",
-      "description": "Browse files using siteId from search_sites and driveId from list_site_libraries.",
-      "scopes": [
-        "Sites.Read.All"
-      ]
-    },
-    {
-      "name": "search_sharepoint",
-      "description": "Find files using siteId from search_sites and driveId from list_site_libraries.",
-      "scopes": [
-        "Sites.Read.All"
-      ]
-    },
-    {
-      "name": "read_sharepoint_document",
-      "description": "Read up to 20,000 characters of text from a SharePoint TXT, DOCX or PDF file (5 MiB max) using IDs from browse_sharepoint or search_sharepoint.",
-      "scopes": [
-        "Sites.Read.All"
-      ]
-    },
-    {
-      "name": "list_chats",
-      "description": "Find recent private and group Teams chats by member names. Member lists and results may be incomplete.",
-      "scopes": [
-        "Chat.Read"
-      ]
-    },
-    {
-      "name": "list_chat_messages",
-      "description": "Read Teams chat messages using a chatId from list_chats. Optionally request messages before a UTC timestamp.",
-      "scopes": [
-        "Chat.Read"
       ]
     }
   ]

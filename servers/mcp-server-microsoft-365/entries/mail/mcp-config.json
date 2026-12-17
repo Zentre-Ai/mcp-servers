@@ -28,15 +28,24 @@
   "tools": [
     {
       "name": "list_mail_folders",
-      "description": "Show message and unread counts by top-level folder. Folder IDs are not used for mailbox search."
+      "description": "Show message and unread counts by top-level folder. Folder IDs are not used for mailbox search.",
+      "scopes": [
+        "Mail.Read"
+      ]
     },
     {
       "name": "search_mail",
-      "description": "Find Outlook messages by keyword and return message summaries."
+      "description": "Find Outlook messages by keyword and return message summaries.",
+      "scopes": [
+        "Mail.Read"
+      ]
     },
     {
       "name": "read_mail",
-      "description": "Read a message as plain text using its ID from search_mail."
+      "description": "Read a message as plain text using its ID from search_mail.",
+      "scopes": [
+        "Mail.Read"
+      ]
     }
   ],
   "mcp_endpoint_path": "/mail/mcp"
