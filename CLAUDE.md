@@ -200,6 +200,7 @@ For servers with `auth.type: "oauth2"`, each tool declares the scopes it needs:
 - Derive scopes from the provider endpoints the tool's code actually calls, using the provider's official docs. Use the narrowest scope that covers the endpoint.
 - `"scopes": []` means the tool needs nothing beyond baseline identity scopes (e.g. `openid`, `profile`).
 - Every scope on a tool **must** be a member of the server's `auth.oauth2.scopes`; add a missing scope there when a tool needs it.
+- Optional `"group": "<name>"` on a tool groups it under an app/area in a combined connector (e.g. the Microsoft 365 entry groups tools as Mail, Calendar, Teams, SharePoint, OneDrive, Planner). Omit it for flat connectors.
 - Non-OAuth2 servers (`api_key`, `token`, `basic`) omit `scopes`.
 - Validate with `npm run validate:scopes` (runs `scripts/validate-tool-scopes.mjs`); it fails if an OAuth2 tool has no `scopes` or uses a scope outside the server's list.
 

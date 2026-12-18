@@ -14,7 +14,20 @@ export const apps = {
   "/calendar/mcp": calendarTools,
   "/mail/mcp": mailTools,
 };
+/** Every app's tools on one endpoint: the combined Microsoft 365 connector. */
+export const combinedTools = [
+  ...mailTools,
+  ...calendarTools,
+  ...teamsTools,
+  ...sharepointTools,
+  ...onedriveTools,
+  ...plannerTools,
+];
+/** Endpoints this process can serve: the six per-app paths plus the combined `/mcp`. */
+export const endpoints = { ...apps, "/mcp": combinedTools };
 export const configSchema = z.object({
-  MCP_ENDPOINT_PATH: z.enum(Object.keys(apps) as [keyof typeof apps, ...(keyof typeof apps)[]]),
+  MCP_ENDPOINT_PATH: z.enum(
+    Object.keys(endpoints) as [keyof typeof endpoints, ...(keyof typeof endpoints)[]]
+  ),
   PORT: z.coerce.number().int().min(1).max(65535).default(3000),
 });

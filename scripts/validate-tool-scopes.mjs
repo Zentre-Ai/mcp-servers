@@ -62,6 +62,9 @@ for (const [dir, file] of targets) {
       errors.push(`${label} is missing a "scopes" array`);
       continue;
     }
+    if (tool.group !== undefined && (typeof tool.group !== "string" || tool.group === "")) {
+      errors.push(`${label} has an invalid "group" (must be a non-empty string when present)`);
+    }
     for (const scope of tool.scopes) {
       if (typeof scope !== "string") {
         errors.push(`${label} has a non-string scope`);
