@@ -59,7 +59,12 @@ test("only the configured app can be listed; metadata matches Hub", async () => 
   expect(configSchema.safeParse({ MCP_ENDPOINT_PATH: "/excel/mcp" }).success).toBe(false);
   const { tools } = await alice.listTools();
   const config = JSON.parse(readFileSync("mcp-config.json", "utf8"));
-  expect(tools.map(({ name, description }) => ({ name, description }))).toEqual(config.tools);
+  expect(tools.map(({ name, description }) => ({ name, description }))).toEqual(
+    config.tools.map(({ name, description }: { name: string; description: string }) => ({
+      name,
+      description,
+    }))
+  );
   expect(tools.map((t) => t.name)).toEqual(["list_mail_folders", "search_mail", "read_mail"]);
   expect(tools.every((t) => t.annotations?.readOnlyHint)).toBe(true);
   expect(graph).not.toHaveBeenCalled();

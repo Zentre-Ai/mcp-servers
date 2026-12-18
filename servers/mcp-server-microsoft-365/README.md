@@ -10,7 +10,7 @@ For local runs outside Hub, `MCP_ENDPOINT_PATH=/mail/mcp npm start` selects the 
 
 ## Microsoft product icons
 
-The official SVGs come from Fluent UI product icons (`res-1.cdn.office.net`, build `20251119.001`) under the [Microsoft Fabric Assets License](https://aka.ms/fluentui-assets-license). Do not alter, resize or reformat the files. Display the full product name beside each icon: Microsoft Outlook (Mail, Calendar and the root entry), Microsoft Teams, Microsoft SharePoint or Microsoft OneDrive. Microsoft Planner uses a neutral icon. The icons do not imply Microsoft endorsement.
+These are the supplied provider icons for each Microsoft product, used unmodified. Display the full product name beside each icon: Microsoft Outlook (Mail and the root entry), Microsoft Outlook Calendar (Calendar), Microsoft Teams, Microsoft SharePoint, Microsoft OneDrive or Microsoft Planner. The icons do not imply Microsoft endorsement.
 
 ## Outlook Mail tools
 
