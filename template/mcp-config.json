@@ -22,6 +22,6 @@
     "optional": []
   },
   "tools": [
-    { "name": "{{prefix}}_example_tool", "description": "Example tool description" }
+    { "name": "{{prefix}}_example_tool", "description": "Example tool description", "scopes": ["read"] }
   ]
 }

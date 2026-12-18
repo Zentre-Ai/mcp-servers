@@ -28,11 +28,17 @@
   "tools": [
     {
       "name": "list_chats",
-      "description": "Find recent private and group chats by member names. Member lists and results may be incomplete."
+      "description": "Find recent private and group chats by member names. Member lists and results may be incomplete.",
+      "scopes": [
+        "Chat.Read"
+      ]
     },
     {
       "name": "list_chat_messages",
-      "description": "Read messages using a chatId from list_chats. Optionally request messages before a UTC timestamp."
+      "description": "Read messages using a chatId from list_chats. Optionally request messages before a UTC timestamp.",
+      "scopes": [
+        "Chat.Read"
+      ]
     }
   ],
   "mcp_endpoint_path": "/teams/mcp"

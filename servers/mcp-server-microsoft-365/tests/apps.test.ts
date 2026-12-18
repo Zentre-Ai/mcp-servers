@@ -32,7 +32,12 @@ for (const path of Object.keys(apps) as (keyof typeof apps)[]) {
           name,
           description,
         }))
-      ).toEqual(entry.tools);
+      ).toEqual(
+        entry.tools.map(({ name, description }: { name: string; description: string }) => ({
+          name,
+          description,
+        }))
+      );
       for (const [other, tools] of Object.entries(apps)) {
         if (other === path) continue;
         expect((await request(other, "tools/list", {})).status).toBe(404);

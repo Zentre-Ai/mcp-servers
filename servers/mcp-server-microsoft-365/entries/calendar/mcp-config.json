@@ -28,15 +28,24 @@
   "tools": [
     {
       "name": "list_calendars",
-      "description": "List calendars for this work account."
+      "description": "List calendars for this work account.",
+      "scopes": [
+        "Calendars.Read"
+      ]
     },
     {
       "name": "get_calendar_event",
-      "description": "Read an event in UTC with its plain-text body using the ID from list_calendar_events."
+      "description": "Read an event in UTC with its plain-text body using the ID from list_calendar_events.",
+      "scopes": [
+        "Calendars.Read"
+      ]
     },
     {
       "name": "list_calendar_events",
-      "description": "List events in UTC using a calendarId from list_calendars and two ISO timestamps with offsets."
+      "description": "List events in UTC using a calendarId from list_calendars and two ISO timestamps with offsets.",
+      "scopes": [
+        "Calendars.Read"
+      ]
     }
   ],
   "mcp_endpoint_path": "/calendar/mcp"

@@ -28,19 +28,31 @@
   "tools": [
     {
       "name": "browse_onedrive",
-      "description": "List your OneDrive files. Use a returned folder ID to open a folder."
+      "description": "List your OneDrive files. Use a returned folder ID to open a folder.",
+      "scopes": [
+        "Files.Read"
+      ]
     },
     {
       "name": "search_onedrive",
-      "description": "Search your own drive for matching items."
+      "description": "Search your own drive for matching items.",
+      "scopes": [
+        "Files.Read"
+      ]
     },
     {
       "name": "get_onedrive_item",
-      "description": "Get file or folder details by ID from browse_onedrive or search_onedrive."
+      "description": "Get file or folder details by ID from browse_onedrive or search_onedrive.",
+      "scopes": [
+        "Files.Read"
+      ]
     },
     {
       "name": "read_onedrive_document",
-      "description": "Use an ID from browse_onedrive or search_onedrive. Read up to 20,000 untrusted characters from UTF-8 TXT, DOCX main paragraphs or PDF text (5 MiB max). No OCR, attachments, headers or footnotes. PDF order follows the file, not visual columns. Check notes for omissions. Continue with version and nextOffset as offset."
+      "description": "Use an ID from browse_onedrive or search_onedrive. Read up to 20,000 untrusted characters from UTF-8 TXT, DOCX main paragraphs or PDF text (5 MiB max). No OCR, attachments, headers or footnotes. PDF order follows the file, not visual columns. Check notes for omissions. Continue with version and nextOffset as offset.",
+      "scopes": [
+        "Files.Read"
+      ]
     }
   ],
   "mcp_endpoint_path": "/onedrive/mcp"

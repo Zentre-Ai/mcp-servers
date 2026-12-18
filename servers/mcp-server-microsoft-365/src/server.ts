@@ -3,16 +3,16 @@ import { createServer } from "node:http";
 import { Server } from "@modelcontextprotocol/sdk/server/index.js";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 import { CallToolRequestSchema, ListToolsRequestSchema } from "@modelcontextprotocol/sdk/types.js";
-import { apps } from "./config.js";
+import { endpoints } from "./config.js";
 import { graphClient } from "./utils/graph-client.js";
 import { Refusal, resultOf } from "./utils/result.js";
 
 export function createAppServer(
-  path: keyof typeof apps,
+  path: keyof typeof endpoints,
   send: typeof fetch = fetch,
   download?: Download
 ) {
-  const tools = apps[path];
+  const tools = endpoints[path];
   return createServer(async (req, res) => {
     if (req.url === "/health" && (req.method === "GET" || req.method === "HEAD"))
       return void res.writeHead(200).end("ok");

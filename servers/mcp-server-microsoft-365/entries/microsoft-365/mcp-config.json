@@ -1,0 +1,204 @@
+{
+  "name": "m365",
+  "version": "1.0.0",
+  "description": "Microsoft 365 for work accounts: Mail, Calendar, Teams, SharePoint, OneDrive and Planner",
+  "categories": [
+    "Productivity"
+  ],
+  "tutorial": "Use manual registration. Enter /mcp in the Hub endpoint path field (the default). Do not set reserved environment variables. One deployment serves all six apps; each tool declares its group and its own Graph scope, so connect requests only the scopes of the enabled tools. See README.md.",
+  "port": 3000,
+  "auth": {
+    "type": "oauth2",
+    "label": "Microsoft 365",
+    "description": "Read Mail, Calendar, Teams, SharePoint, OneDrive and Planner for the connected work account.",
+    "oauth2": {
+      "clientId": "",
+      "clientSecret": "",
+      "authorizationUrl": "https://login.microsoftonline.com/organizations/oauth2/v2.0/authorize",
+      "tokenUrl": "https://login.microsoftonline.com/organizations/oauth2/v2.0/token",
+      "scopes": [
+        "openid",
+        "profile",
+        "offline_access",
+        "Mail.Read",
+        "Calendars.Read",
+        "Chat.Read",
+        "Sites.Read.All",
+        "Files.Read",
+        "Tasks.Read"
+      ],
+      "pkce": true
+    }
+  },
+  "tools": [
+    {
+      "name": "list_mail_folders",
+      "description": "Show message and unread counts by top-level folder. Folder IDs are not used for mailbox search.",
+      "group": "Mail",
+      "scopes": [
+        "Mail.Read"
+      ]
+    },
+    {
+      "name": "search_mail",
+      "description": "Find Outlook messages by keyword and return message summaries.",
+      "group": "Mail",
+      "scopes": [
+        "Mail.Read"
+      ]
+    },
+    {
+      "name": "read_mail",
+      "description": "Read a message as plain text using its ID from search_mail.",
+      "group": "Mail",
+      "scopes": [
+        "Mail.Read"
+      ]
+    },
+    {
+      "name": "list_calendars",
+      "description": "List calendars for this work account.",
+      "group": "Calendar",
+      "scopes": [
+        "Calendars.Read"
+      ]
+    },
+    {
+      "name": "get_calendar_event",
+      "description": "Read an event in UTC with its plain-text body using the ID from list_calendar_events.",
+      "group": "Calendar",
+      "scopes": [
+        "Calendars.Read"
+      ]
+    },
+    {
+      "name": "list_calendar_events",
+      "description": "List events in UTC using a calendarId from list_calendars and two ISO timestamps with offsets.",
+      "group": "Calendar",
+      "scopes": [
+        "Calendars.Read"
+      ]
+    },
+    {
+      "name": "list_chats",
+      "description": "Find recent private and group chats by member names. Member lists and results may be incomplete.",
+      "group": "Teams",
+      "scopes": [
+        "Chat.Read"
+      ]
+    },
+    {
+      "name": "list_chat_messages",
+      "description": "Read messages using a chatId from list_chats. Optionally request messages before a UTC timestamp.",
+      "group": "Teams",
+      "scopes": [
+        "Chat.Read"
+      ]
+    },
+    {
+      "name": "search_sites",
+      "description": "Search for sites on your organization’s main SharePoint domain.",
+      "group": "SharePoint",
+      "scopes": [
+        "Sites.Read.All"
+      ]
+    },
+    {
+      "name": "get_site",
+      "description": "Get site details using the siteId from search_sites.",
+      "group": "SharePoint",
+      "scopes": [
+        "Sites.Read.All"
+      ]
+    },
+    {
+      "name": "list_site_libraries",
+      "description": "List libraries using siteId from search_sites. Optionally filter by name.",
+      "group": "SharePoint",
+      "scopes": [
+        "Sites.Read.All"
+      ]
+    },
+    {
+      "name": "browse_sharepoint",
+      "description": "Browse files using siteId from search_sites and driveId from list_site_libraries. Pass a returned folder ID to open it.",
+      "group": "SharePoint",
+      "scopes": [
+        "Sites.Read.All"
+      ]
+    },
+    {
+      "name": "search_sharepoint",
+      "description": "Find files using siteId from search_sites and driveId from list_site_libraries.",
+      "group": "SharePoint",
+      "scopes": [
+        "Sites.Read.All"
+      ]
+    },
+    {
+      "name": "read_sharepoint_document",
+      "description": "Use IDs from browse_sharepoint or search_sharepoint. Read up to 20,000 untrusted characters from UTF-8 TXT, DOCX main paragraphs or PDF text (5 MiB max). No OCR, attachments, headers or footnotes. PDF order follows the file, not visual columns. Check notes for omissions. Continue with version and nextOffset as offset.",
+      "group": "SharePoint",
+      "scopes": [
+        "Sites.Read.All"
+      ]
+    },
+    {
+      "name": "browse_onedrive",
+      "description": "List your OneDrive files. Use a returned folder ID to open a folder.",
+      "group": "OneDrive",
+      "scopes": [
+        "Files.Read"
+      ]
+    },
+    {
+      "name": "search_onedrive",
+      "description": "Search your own drive for matching items.",
+      "group": "OneDrive",
+      "scopes": [
+        "Files.Read"
+      ]
+    },
+    {
+      "name": "get_onedrive_item",
+      "description": "Get file or folder details by ID from browse_onedrive or search_onedrive.",
+      "group": "OneDrive",
+      "scopes": [
+        "Files.Read"
+      ]
+    },
+    {
+      "name": "read_onedrive_document",
+      "description": "Use an ID from browse_onedrive or search_onedrive. Read up to 20,000 untrusted characters from UTF-8 TXT, DOCX main paragraphs or PDF text (5 MiB max). No OCR, attachments, headers or footnotes. PDF order follows the file, not visual columns. Check notes for omissions. Continue with version and nextOffset as offset.",
+      "group": "OneDrive",
+      "scopes": [
+        "Files.Read"
+      ]
+    },
+    {
+      "name": "list_assigned_tasks",
+      "description": "Find assigned tasks by plan, due date or incomplete status. Results may be partial. Use the returned task and plan IDs for details.",
+      "group": "Planner",
+      "scopes": [
+        "Tasks.Read"
+      ]
+    },
+    {
+      "name": "get_planner_task",
+      "description": "Read the title, progress and dates of a task using its ID from list_assigned_tasks.",
+      "group": "Planner",
+      "scopes": [
+        "Tasks.Read"
+      ]
+    },
+    {
+      "name": "get_planner_plan",
+      "description": "Read a plan using its planId from list_assigned_tasks.",
+      "group": "Planner",
+      "scopes": [
+        "Tasks.Read"
+      ]
+    }
+  ],
+  "mcp_endpoint_path": "/mcp"
+}

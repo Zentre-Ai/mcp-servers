@@ -28,15 +28,24 @@
   "tools": [
     {
       "name": "list_assigned_tasks",
-      "description": "Find assigned tasks by plan, due date or incomplete status. Results may be partial. Use the returned task and plan IDs for details."
+      "description": "Find assigned tasks by plan, due date or incomplete status. Results may be partial. Use the returned task and plan IDs for details.",
+      "scopes": [
+        "Tasks.Read"
+      ]
     },
     {
       "name": "get_planner_task",
-      "description": "Read the title, progress and dates of a task using its ID from list_assigned_tasks."
+      "description": "Read the title, progress and dates of a task using its ID from list_assigned_tasks.",
+      "scopes": [
+        "Tasks.Read"
+      ]
     },
     {
       "name": "get_planner_plan",
-      "description": "Read a plan using its planId from list_assigned_tasks."
+      "description": "Read a plan using its planId from list_assigned_tasks.",
+      "scopes": [
+        "Tasks.Read"
+      ]
     }
   ],
   "mcp_endpoint_path": "/planner/mcp"
